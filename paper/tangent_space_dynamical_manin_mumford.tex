@@ -1,0 +1,347 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Tangent-Space Dynamical Manin-Mumford Conjecture (2011) Fails, and Sixth-Order Jets Repair It on Products of Lines},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\theoremstyle{plain}
+\newtheorem*{stmtplain}{\stmtname}
+\newenvironment{stmt}[2][]{\renewcommand{\stmtname}{#2}\if\relax\detokenize{#1}\relax\begin{stmtplain}\else\begin{stmtplain}[{#1}]\fi}{\end{stmtplain}}
+
+\title[Tangent-space dynamical Manin--Mumford and sixth-order jets]{The Tangent-Space Dynamical Manin--Mumford Conjecture (2011) Fails, and Sixth-Order Jets Repair It on Products of Lines}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37P55, 37P35; Secondary 37F10, 14K12}
+\keywords{dynamical Manin--Mumford conjecture, preperiodic subvarieties, polarized endomorphisms, embedded jets, Latt\`es maps, products of projective lines, abelian varieties}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We disprove the dynamical Manin--Mumford conjecture of Ghioca, Tucker and Zhang in its tangent-space formulation. For a polarized endomorphism of \(\mathbb P^1\times\mathbb P^1\) of degree seven in each coordinate, the diagonal is wandering but contains a Zariski dense set of preperiodic points whose tangent lines are preperiodic. The induced Grassmannian map is defined at every step. Ramification in just one coordinate can erase the moving slope.
+
+We give a sharp replacement. For every polarized endomorphism of \((\mathbb P^1_{\mathbb C})^n\), an irreducible subvariety is preperiodic if and only if its unparametrized embedded jets of order six have well-defined finite forward orbits at a Zariski dense set of smooth points. The diagonal example defeats every order below six. For polarized endomorphisms of smooth complex projective varieties admitting a finite equivariant cover by an abelian variety, the degree of the cover suffices.
+
+For every \(r\geq 1\) we construct an endomorphism of \(\mathbb P^5\) of degree greater than one and a smooth wandering rational curve with preperiodic embedded \(r\)-jets at a Zariski dense set of points. Thus no order depending only on the ambient dimension can characterize preperiodicity, even for curves in projective space. Key steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{We verify in Lean 4, checked with lake comparator using nanoda 0.4.32, the wandering of the diagonal in Theorem A on $E/\mu_6$, the arithmetic of $a$ and $b$, the agreement through order five and the separation at order six of the local graphs in (3) at repeated lifts once $n\ge k$, the persistent coordinate minor (5) and the rigidity of the graphs (7) behind Theorem B, Lemma 5.1 for the quotient by a finite linear group, and the arithmetic steps of Section 6. The identification of $E/\mu_6$ with $\mathbb P^1$, the cited results used in Section 4, and Theorems A--D as stated are not formalized. Lean source: \url{https://github.com/david44hello/paper_tangent-space-dynamical-manin-mumford/tree/v1/lean}}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{What the differential remembers}
+
+\begin{itemize}
+\tightlist
+\item
+  We give a counterexample to Ghioca, Tucker and Zhang \cite[{Conjecture 2.4}]{GTZ}. It occurs in the line case of \cite[{Theorem 4.1}]{GTZ}. We identify the step involving ramification in that argument and in the corresponding results of Ghioca, Nguyen and Ye.
+\item
+  We characterize preperiodicity by the sixth-order jet condition on every product of projective lines. The order is optimal already on the square. For smooth targets covered equivariantly by abelian varieties we obtain a bound from the stabilizers of the cover.
+\item
+  We rule out any bound in terms of dimension alone. The examples live on self-maps of a fixed projective space. The curve in each example is smooth, although we use a singular invariant surface to construct it.
+\end{itemize}
+
+We work over \(\mathbb C\) with irreducible varieties and closed irreducible subvarieties. A polarization for an endomorphism \(F:X\to X\) of a projective variety is an ample line bundle \(\mathcal L\) with \(F^*\mathcal L\simeq\mathcal L^{\otimes q}\) for an integer \(q>1\). Such an endomorphism is finite and surjective. Indeed, it contracts no curve by ampleness, and the image is closed of full dimension. A point or subvariety is \emph{preperiodic} if its forward orbit is finite, and \emph{wandering} otherwise.
+
+For a smooth \(s\)-dimensional germ \(D\) at \(x\) in a smooth \(X\), its \emph{embedded jet} \(j_x^r D\) of order \(r\ge1\) is the closed subscheme of \(X\) given by
+\[
+\mathcal O_{D,x}/\mathfrak m_{D,x}^{r+1}.
+\]
+Equivalently its ideal in \(\mathcal O_{X,x}\) is \(\mathcal I_{D,x}+\mathfrak m_{X,x}^{r+1}\). One may use analytic local rings or completions. The jet includes its center. In coordinates in which \(D\) is a graph it records the Taylor polynomial of the graph through total degree \(r\). It remembers no parametrization.
+
+We use the natural map on these jets. If \(dF_x\) is injective on \(T_xD\), then \(F\) takes the germ isomorphically onto a smooth image germ by the inverse function theorem. Take the jet of that germ. It depends only on the original jet, since it is the scheme-theoretic image of the truncated subscheme. At order one this is the action
+\[
+(x,L)\longmapsto (F(x),dF_x L),\qquad
+L\in\operatorname{Gr}_s(T_xX),\quad L\cap\ker dF_x=0. \tag{1}
+\]
+These are regular points of the Grassmannian map, as one sees on any minor of full rank. In particular a critical point of \(F\) need not cause indeterminacy at the specified plane.
+
+Write \(J_r(F,Y)\) for the following property. For a Zariski dense set of \(x\in Y_{\mathrm{sm}}\), the forward orbit of centered jets \(\big(F^k(x),\,j_{F^k(x)}^r F^k(Y_x)\big)\) (\(k\ge0\)) of the smooth germ \(Y_x\) of \(Y\) at \(x\) is well-defined and finite. Here well-defined means that \(d(F^k)_x\) is injective on \(T_xY\) for every \(k\ge1\). We follow the image of the chosen germ, even if there are other branches of \(F^k(Y)\) at \(F^k(x)\). The centers are automatically preperiodic.
+
+\begin{stmt}{Theorem A}
+There is a polarized endomorphism of \((\mathbb P^1)^2\) for which the diagonal is wandering and satisfies \(J_5\), hence also \(J_1\).
+\end{stmt}
+
+\begin{stmt}{Theorem B}
+For any polarized endomorphism \(F\) of \((\mathbb P^1)^n\) and any closed irreducible subvariety \(Y\subseteq(\mathbb P^1)^n\), preperiodicity of \(Y\) is equivalent to \(J_6(F,Y)\). For sufficiency, \(J_1\) already works if the witnessing points have entire forward orbits disjoint from the critical locus of \(F\).
+\end{stmt}
+
+\begin{stmt}{Theorem C}
+Suppose \(X\) is smooth projective, \(F\) is polarized and there is a finite surjective \(\pi:A\to X\) of degree \(d\) from an abelian variety with an endomorphism \(u:A\to A\) satisfying \(\pi u=F\pi\). Then any closed irreducible subvariety \(Y\subseteq X\) is preperiodic if and only if \(J_d(F,Y)\) holds.
+\end{stmt}
+
+\begin{stmt}{Theorem D}
+For every \(r\ge1\) some endomorphism \(F\) of \(\mathbb P^5\) of algebraic degree greater than one admits a smooth rational curve \(Y\) with \(J_r(F,Y)\) and infinite forward orbit.
+\end{stmt}
+
+The point of the jet order is visible in a local model. The quotient \((u,w)\mapsto(u,w^e)\) sends a line \(w=cu\) to the graph \(v=c^e u^e\). Every slope gives the same jet up to order \(e-1\). At order \(e\) the only ambiguity left is the rotation itself.
+
+\section{A wandering diagonal}
+
+Let \(\zeta=\exp(\pi i/3)\) and put
+\[
+E=\mathbb C/\mathbb Z[\zeta],\qquad
+a=2+\sqrt{-3},\quad b=2-\sqrt{-3},\qquad
+p:E\longrightarrow E/\mu_6\simeq\mathbb P^1 .
+\]
+We use the rotations about the origin. The quotient has genus zero by Riemann--Hurwitz, since the origin is ramified. At any point with stabilizer of order \(e\), the quotient in a local additive parameter \(t\) is \(t\mapsto t^e\) in a suitable coordinate on the target. Indeed the stabilizer acts by rotations on the centered parameter and its invariant power series are the series in \(t^e\).
+
+The endomorphisms \([a],[b]\) of \(E\) have degree seven and commute with the rotations. Let \(f,g\) be their descents via \(p\), and put \(F=(f,g)\). Both rational functions have degree seven, so \(\mathcal O(1,1)\) polarizes \(F\). The principal ideals \((a)\) and \((b)\) are coprime since a common prime would divide \(a+b=4\) and \(ab=7\). Consequently \(a/b\) is not a root of unity.
+
+Let \(\Delta\) be the diagonal. The full inverse image of \(F^n(\Delta)\) under \(p\times p\) is the union of the \(\mu_6^2\)-translates of
+\[
+\{(a^n T,b^n T):T\in E\}. \tag{2}
+\]
+Each translate is an elliptic subgroup and its tangent line at zero has slope in \(\mu_6(b/a)^n\). Repetition of an image forces a common component of two such unions, which the slopes exclude.
+
+Now take \(0\ne P\in E[a^k]\), the kernel of \([a^k]\), for any \(k\ge1\). The kernel has order \(7^k\) and \([b]\) permutes it by coprimality. No nonzero element of this kernel ramifies under \(p\). The fixed group of a nonidentity rotation \(\eta\) has order \(|1-\eta|^2\in\{1,3,4\}\). Thus \(p\) is unramified at every \(b^nP\).
+
+At \(x=(p(P),p(P))\) the forward germs of \(\Delta\) are parametrized by
+\[
+t\longmapsto\big(p(a^n P+a^n t),p(b^n P+b^n t)\big). \tag{3}
+\]
+Here and below adding a small complex number to a point of a torus means using its exponential map. The derivative of the second coordinate never vanishes at zero. For \(n\ge k\) the first coordinate has contact exactly six with the constant \(p(0)\), while \(p(b^nP)\) is periodic. In the local coordinate \(z(p(u))=u^6\) near \(p(0)\) and the centered inverse branch \(v(p(b^n P+s))=s\) on the second factor, the \(n\)th image graph for \(n\ge k\) is \(z=(a/b)^{6n}v^6\). Modulo \((z,v)^6\) this is exactly the embedded fifth-order jet of the vertical fiber through the periodic image point, so the fifth-order jet orbit is defined and finite, whereas along any subsequence with a fixed repeated second lift the sixth-order coefficients \((a/b)^{6n}\) are pairwise distinct. The kernels have unbounded cardinalities and \(p\) has finite fibers, so the points \(x\) are dense on \(\Delta\). This proves Theorem A.
+
+\subsection{Where the tangent lift fails}
+
+Ghioca, Tucker and Zhang \cite[{Theorem 2.2}]{GTZ} introduced the complex multiplication example upstairs to disprove a criterion using only preperiodic points. Their Conjecture 2.4 adds preperiodicity of the tangent plane. Under the natural Grassmannian action (1), Theorem A falsifies the sufficient direction of \cite[{Conjecture 2.4}]{GTZ} and three published theorems: the diagonal case of \cite[{Theorem 4.1}]{GTZ}, the sufficient direction of \cite[{Theorem 1.3}]{GNY2}, and \cite[{Theorem 1.3}]{GNY}.
+
+The difficulty in Step 4 of \cite[{pp. 5114--5115}]{GTZ} is the passage from infinitely many preperiodic tangent lines downstairs to infinitely many upstairs. The covering map is unramified at all but finitely many points of the lifted diagonal. At such a point its differential identifies the two initial tangent spaces. To transport a later equality of lines back through the cover one also needs control at the later points. In (3) the lift eventually lies on \(\{0\}\times E\), where the quotient kills the first direction. Upstairs the tangent slopes \((b/a)^n\) continue to vary, while downstairs the line stays vertical. For \(P\in E[a^k]\setminus E[a^{k-1}]\) the ambient differential of the composite first loses rank at step \(k\), arbitrarily late. At that step the image of the chosen line is still one-dimensional.
+
+The same lifting step occurs at the end of the proof of Theorem 1.3 in \cite{GNY2} (the Latt\`es case) and in \cite[{\S{}2.3}]{GNY}, where the two-factor tangent statement is referred to \cite{GNY2} and the higher-dimensional Latt\`es case asserts the same lift without tracking forward ramification. Separately, \cite[{Proposition 2.1}]{GNY} projects tangent spaces onto coordinate hypersurfaces without arguing that the projection remains immersive along the entire forward orbit. We use only the independent non-Latt\`es theorem and the hypersurface theorem of \cite{GNY}; our reduction in \S{}4 repairs the projection step by retaining a persistent coordinate minor (5) for the whole orbit before projecting jets.
+
+One could require instead that the ambient differential be invertible at every point of the orbit. The example does not meet that requirement. Under this stricter reading, sufficiency on \((\mathbb P^1)^n\) does hold (Theorem B with \(J_1\)), whereas necessity fails both for the fixed line \(X_0=0\) under coordinatewise squaring on \(\mathbb P^2\) and for an invariant critical fiber \(\{\infty\}\times\mathbb P^1\) of a polynomial factor in the equivalence of \cite[{Theorem 1.3}]{GNY2}.
+
+A separate reformulation \cite[{Conjecture 1.2}]{GT} remarks that the tangent hypothesis is too strong without exhibiting a counterexample, and asks instead for a second polarized map under which the subvariety is preperiodic, with a commutation requirement on a periodic ambient subvariety. In Theorem A multiplication by an integer \(h>1\) descends on both factors, commutes with \(F\) and preserves the diagonal. Thus the obstruction here concerns the tangent condition specifically.
+
+\section{Returns of smooth germs}
+
+We record two facts about \(J_r\). First, for any positive integer \(l\),
+\[
+J_r(F^l,Y)\ \Longleftrightarrow\ J_r(F,Y). \tag{4}
+\]
+Indeed, injectivity of the composite on the initial plane implies injectivity of each prefix there. A finite orbit sampled at times divisible by \(l\) has only finitely many intermediate images. The reverse implication is immediate. Preperiodicity of \(Y\) itself is likewise unchanged.
+
+Second, let \(Z=F^h(Y)\) and assume \(Z\) is periodic. Suppose a dense set of smooth \(z\in Z\) have returns \(F^m\) fixing \(z\), preserving \(Z\), and invertible on \(T_z Z\). Each return takes the smooth germ of \(Z\) isomorphically onto itself, so all jets return. We can restrict to a dense open subset of \(Z\) over which the finite dominant map \(F^h:Y\to Z\) is \'etale with smooth source, by generic separability. Each point above such a \(z\) then has a well-defined finite orbit of jets of every order. These lifts are dense on \(Y\), since a proper closed subset has image of dimension less than \(\dim Z\). This proves necessity for all orders whenever we can supply the stated returns.
+
+\subsection{Products and their periodic subvarieties}
+
+On \(X=(\mathbb P^1)^n\) let \(H_i\) denote the point class from factor \(i\). A component \(F_j\) of a polarized map has pullback of the point class \(\sum_i b_i H_i\) with nonnegative integer coefficients. Its square is zero, so \(b_i b_k=0\) for distinct \(i,k\) by independence of the classes \(H_iH_k\). Degree zero on a coordinate line means constancy there. Thus \(F_j\) uses just one coordinate, and surjectivity forces the assignments to be a permutation. After an iterate we may write
+\[
+F=(f_1,\ldots,f_n),\qquad \deg f_i=d>1\quad(1\le i\le n).
+\]
+All degrees coincide by comparing the coefficients of the polarization, which are positive on every factor. By (4) we can work with this iterate. An ambient unramified orbit remains unramified for it.
+
+For periodic \(Z\) as above, take a split return preserving \(Z\). Choose \(s=\dim Z\) coordinates giving a dominant generically finite projection of \(Z\) to \((\mathbb P^1)^s\), possible by taking a transcendence basis from the coordinate functions. On a dense open of the base its fibers are finite, nonempty and contained in the smooth locus, with projection differential an isomorphism.
+
+For a rational map of degree \(D>1\) on the line, the periodic points whose cycles contain no critical point are infinite. Indeed the fixed point divisor of the \(n\)th iterate has degree \(D^n+1\). A single periodic point contributes bounded multiplicity. In its first return germ, a multiplier that is not a root of unity gives simple fixed points for every power. For a root of unity of order \(b\), only multiples of \(b\) can give higher multiplicity. The \(b\)th power has first nonlinear term \(c t^k\) after its linear term \(t\), with \(c\ne0\) since a global iterate is not the identity. Its \(l\)th power has coefficient \(lc\) there. Any fixed finite set of periodic points therefore contributes uniformly bounded total multiplicity, whereas \(D^n+1\) tends to infinity. Only finitely many cycles contain critical points.
+
+Choose tuples of such periodic points of the base map in the indicated open. They are dense there. For each tuple a further return maps its nonempty finite fiber to itself, so some point in that fiber is periodic. After a further return fixing this point, the projection differential identifies the return differential on \(Z\) with an invertible one on the base. These points are dense by dominance of their projections and equality of dimensions. For \(s=0\) the assertion is immediate. The return argument proves necessity in Theorem B.
+
+\section{Projections with a persistent coordinate basis}
+
+Assume \(J_r(F,Y)\) in the split setting of \S{}3.1, with \(r=6\) in general or \(r=1\) for witnesses whose whole orbits avoid the ambient critical locus. Put \(s=\dim Y\) and exclude the immediate cases \(s=0,n\). At a witnessing point consider a matrix of \(s\) tangent vectors forming a basis, with one row per ambient coordinate. The differential at each step multiplies each row by a scalar in local parameters. The family of nonzero maximal minors can only decrease. Since at least one always survives, some \(s\)-element set of rows remains a basis at every step. By irreducibility and finiteness of the choices we can fix such a set \(B\) on a dense subset of the witnesses. In particular \(Y\) projects dominantly to the \(B\) factors. For every one of these points \(x\),
+\[
+(f_i^n)'(x_i)\ne 0\quad(i\in B,\ n\ge1). \tag{5}
+\]
+Nonvanishing is understood in local parameters.
+
+For each \(j\notin B\) write \(H_j\) for the projection of \(Y\) to \(B\cup\{j\}\). This irreducible hypersurface has an irreducible equation on an affine chart meeting it, with \(x_j\) occurring. Ignore the variables absent from that equation. On taking closures, \(H_j\) is a product of the unused lines with a hypersurface \(H\) on coordinates \(I\cup\{j\}\), \(I\subseteq B\). The polynomial depends on every remaining variable, so \(H\) projects dominantly to each set of \(|I|\) coordinates. The projection of our dense set gives dense preperiodic points on \(H\). If \(I\) is empty, the coordinate is a preperiodic constant.
+
+It suffices to show that every \(H\) so obtained is preperiodic under the corresponding coordinate maps. Indeed, then the images of each \(H_j\) range over a finite list. Each \(F^n(Y)\) lies in the intersection of the cylinders over the corresponding images of the \(H_j\), and dominates the \(B\) factors. The projection of each image of \(H_j\) to the base \(B\) remains dominant and generically finite. Thus the intersection has finite generic fiber there. Every component containing \(F^n(Y)\) must dominate the base and have dimension \(s\), so equals \(F^n(Y)\). There are only finitely many such intersections, each with finitely many components.
+
+\subsection{Separating the types of factors}
+
+We use two results of Ghioca, Nguyen and Ye \cite{GNY} for rational maps of common degree greater than one over \(\mathbb C\).
+
+\begin{itemize}
+\tightlist
+\item
+  Their Theorem 1.1 gives preperiodicity from dense preperiodic points if none of the factors is Latt\`es. This includes powers and signed Chebyshev maps.
+\item
+  Their Theorem 2.2, case (1), applies in at least three factors to an irreducible hypersurface dominant onto every set of all but one of the factors. With dense preperiodic points, either all maps are conjugate to powers or signed Chebyshev maps, or all are Latt\`es.
+\end{itemize}
+
+The second result is proved in \S{}7 of \cite{GNY} without the tangent criterion. For the first, the hypersurface reduction uses only density of preperiodic points. For curves dominating two factors, \cite[{Theorem 1.1}]{GNY} relies on two inputs that do not involve tangent spaces: \cite[{Theorem 1.1}]{GNY2} when at least one factor is non-exceptional (where equal degrees force the two iterate exponents to coincide), and the torus argument of \cite[{\S{}2.3}]{GNY} (with a torsion translate of a subtorus and closure of its image, together with \cite[{\S{}2.4}]{GNY2} and the measure identity \cite[{(11)}]{GNY2}) when neither factor is Latt\`es and both are exceptional.
+
+By Milnor \cite[{Theorem 3.1}]{M}, for a Latt\`es factor we can use a presentation
+\[
+p_i:E_i\to E_i/\mu_{h_i}\simeq\mathbb P^1,\qquad
+f_i p_i=p_i L_i,\qquad L_i(T)=a_i T+b_i,\qquad h_i\in\{2,3,4,6\}. \tag{6}
+\]
+Here \(E_i\) is a complex elliptic curve, \(a_i\) acts on the universal covering line by a scalar of absolute value \(\sqrt d\), and \(L_i\) commutes with the rotations. Thus \(b_i\) is fixed by a nontrivial rotation and is torsion. A preperiodic point lifts only to torsion points. Every lift has finite forward orbit by finiteness of the covering, and a repetition implies that a nonzero endomorphism \(a_i^m-a_i^n\) takes the lift to torsion. Conversely every torsion point gives a preperiodic point since its iterates stay in a fixed finite torsion group. A Latt\`es map has no point with finite backward orbit, as the \(d^k\) distinct preimages under \(L_i^k\) of any lift have at least \(d^k/h_i\) distinct projections. This excludes powers and signed Chebyshev maps, which have such a point.
+
+For clarity the two-factor mixed case can be reduced directly to the three-factor theorem (it is also covered by \cite[{Theorem 1.1}]{GNY2} and \cite[{\S{}2.4}]{GNY2}). Suppose by symmetry that \(H\) is a curve dominating both lines and the first factor is Latt\`es, with covering \(p:E\to\mathbb P^1\). Choose a component \(D\) of \((p,\mathrm{id})^{-1}H\) dominating \(H\). It contains infinitely many pairs \((P,y)\) with \(P\) torsion and \(y\) preperiodic for the second map. Form the image of
+\[
+E\times D\longrightarrow(\mathbb P^1)^3,\qquad
+(T,P,y)\longmapsto (p(T),p(P-T),y).
+\]
+The first two entries determine \(T\) and \(P-T\) up to finitely many rotation choices. With \(y\) specified the fibers are finite, so the image is an irreducible surface and hence a hypersurface. The first pair of coordinates varies dominantly since \(P\) ranges over \(E\). Either one together with \(y\) also varies dominantly since \(T\) is free. Taking \(T\) torsion over the indicated dense set of pairs gives dense preperiodic triples for the product with the first map repeated twice. Hence \cite[{Theorem 2.2}]{GNY} forces the last map to be Latt\`es. Thus in every outstanding case all used coordinates of \(H\) are Latt\`es.
+
+\subsection{Recovering the graph}
+
+We use the classical Manin--Mumford theorem of Raynaud \cite{R}: an irreducible subvariety of a complex abelian variety with dense torsion is a torsion translate of an abelian subvariety. For completeness, this also follows directly from \cite[{Theorem 1.1}]{GH} over a point. Translate by the negative of a torsion point of the subvariety and take the smallest abelian subvariety containing the translate. The translate through zero is connected, so it cannot lie in a proper algebraic subgroup of this smaller ambient variety by minimality. By irreducibility it cannot lie in a finite union of proper algebraic subgroups either. The criterion immediately after \cite[{Theorem 1.1}]{GH} now gives density of the union of its multiples. The dimension conclusion forces equality. The zero-dimensional case is immediate.
+
+Choose an irreducible component \(W\) of the inverse image of \(H\) under \(\prod p_i\) dominating \(H\). It contains a dense set of torsion points by (6) and finiteness, hence is a torsion coset. Choose a witnessing \(x\) from \S{}4 with the used coordinates outside all branch values and its projection on the smooth locus of \(H\). These open conditions hold generically by dominance. Lift the projection to \(P\in W\). Its germ on \(W\) is a translate of a linear space in additive coordinates. Projection to \(I\) is invertible on that space since \(W\) is a coset dominant over the \(I\) factors, of the same dimension. The germ therefore has equation
+\[
+t_j=\sum_{i\in I} c_i t_i .
+\]
+This describes the \(j\)-coordinate of \(Y\) locally in the parameters of \(B\), after the invertible coordinate changes \(p_i\) at the chosen lift. Indeed \(Y\) is locally a graph over \(B\) and its projection lies on this smooth branch. The unused parameters do not enter.
+
+At every time \(n\), \(p_i\) for \(i\in I\) is unramified at \(L_i^n(P_i)\) by (5), applied to the identity \(p_i L_i^n=f_i^n p_i\). The lifted endpoints range over a finite set, since the centers downstairs do and each fiber is finite. The embedded \(r\)-jets also range over a finite set. Take \(n_1<n_2\) for which \emph{both} the entire lifted endpoint tuple and the full embedded jet coincide.
+
+At the common endpoints choose the same centered additive coordinates upstairs at both times. On the base factors in \(I\) use the inverse branches of \(p_i\) there. On the last target factor use a parameter in which \(p_j\) is the \(e\)th power in the centered additive coordinate. Here \(e\) is the stabilizer order and divides \(h_j\), so \(e\le6\). For the witnesses with unramified ambient orbit, (5) holds also for \(j\) and forces \(e=1\). In either case \(e\le r\). These choices give, for \(n=n_1,n_2\), the exact image graph
+\[
+u_j=\left(\sum_{i\in I} c_i(a_j/a_i)^n u_i\right)^e . \tag{7}
+\]
+Indeed the lift multiplies each centered increment by \(a_i^n\). The graph over all of \(B\) remains valid by the choice of minor, so equality of the full jets implies equality of the polynomials in (7) through degree \(r\). They are homogeneous of degree \(e\). Consequently they agree identically, and their linear forms agree up to an \(e\)th root of unity by factorization over \(\mathbb C\). In particular the two images of \(H\) contain the same full-dimensional analytic germ, which is Zariski dense in each irreducible image. The images agree. The intersection argument of \S{}4 proves both sufficiency assertions. Together with \S{}3.1 this finishes Theorem B. \qed
+
+\section{Finite equivariant covers by abelian varieties}
+
+We turn to Theorem C. Assume \(\dim A>0\), the other case being immediate. The lift \(u\) is polarized by \(\pi^*\mathcal L\), where \(\mathcal L\) polarizes \(F\). In a uniformization \(A=\mathbb C^g/\Lambda\), every morphism from an abelian variety to another is affine. Its lift to the universal covers has periodic derivative and therefore constant derivative by compactness. Write \(u(t)=Ut+c\). The eigenvalues of \(U\) have absolute value \(\sqrt q\). Indeed a positive form representing the polarization can be averaged over translations to a constant positive Hermitian form. Its pullback by \(U\) equals \(q\) times that form since the two constant forms agree in cohomology, hence on all pairs of lattice vectors. In particular \(1-U\) induces an isogeny, so we can choose a fixed point as origin. With this choice \(u\) is an isogeny and its preperiodic points are precisely the torsion points, since \(U^l-U^k\) induces an isogeny for \(l>k\). By equivariance and finite fibers, \(\pi^{-1}(\operatorname{PrePer}(F))\) is exactly this set.
+
+\subsection{Removing translations}
+
+Put
+\[
+K=\{t\in A:\pi(P+t)=\pi(P)\text{ for every }P\in A\}.
+\]
+This finite group is contained in the fiber of \(\pi(0)\), and \(u(K)\subseteq K\) by surjectivity of \(u\). Factor through \(A/K\). This quotient is an abelian variety, as one can also see by enlarging the lattice by finite index and multiplying the polarization form by a common denominator for its periods. The induced map to \(X\) remains finite and equivariant, of degree \(d/|K|\), and now has no nontrivial deck translations. Indeed a deck translation on the quotient would lift to one on \(A\). In what follows denote the resulting abelian variety again by \(A\), the resulting maps by \(\pi,u\) and the new degree by \(d_0\le d\).
+
+Consider the reduced fiber relation
+\[
+R=\{(P,Q)\in A^2:\pi(P)=\pi(Q)\}.
+\]
+Both projections are finite. Every irreducible component has dimension at least \(g\), since the diagonal of the smooth \(g\)-fold \(X\) is locally defined by \(g\) equations. Hence it has dimension \(g\) and projects onto both factors. Above every torsion point of the first factor all second coordinates are torsion by the preperiodicity characterization. Thus torsion is dense on each component and \S{}4.2 makes each a torsion coset \(C+H\).
+
+If \((0,t)\in H\), then \((P,Q)\in C+H\) implies \(\pi(Q+t)=\pi(P)=\pi(Q)\), and \(Q\) ranges over \(A\). Thus \(t=0\). The other projection kernel is trivial by symmetry. The projections on each coset are isomorphisms, as they are translates of isogenies with trivial kernel in characteristic zero. Each component is therefore the graph of an automorphism over \(X\). Conversely every such graph is a component. A general fiber consists of \(d_0\) distinct points and distinct automorphisms disagree at a general point. It follows that the group \(G=\operatorname{Aut}(A/X)\) has order \(d_0\), so the cover after removing translations is Galois. We make this assertion for the factored cover. The fibers are exactly the \(G\)-orbits. Thus \(A/G\to X\) is finite birational and hence an isomorphism by normality of \(X\).
+
+For use below, invariant holomorphic germs at a point \(P\) under its stabilizer \(G_P\) descend to holomorphic germs at \(\pi(P)\). Indeed extend the germ equivariantly over disjoint neighborhoods of the finite orbit and shrink the target so its inverse image lies in those neighborhoods. The resulting function on the target is holomorphic away from the branch locus and locally bounded everywhere, so it extends on the smooth target. Pullback gives the original germ by continuity.
+
+\subsection{A bound from the stabilizer}
+
+\begin{stmt}{Lemma 5.1}
+In additive coordinates at \(P\), let \(L_1,L_2\) be linear germs of the same dimension on which \(\pi\) is immersive. If their image jets agree through order \(h=|G_P|\), the germs differ by an element of \(G_P\).
+\end{stmt}
+
+\begin{proof}
+The action of \(G_P\) is linear in these coordinates because automorphisms of \(A\) are affine. If no \(G_P\)-translate of \(L_2\) is \(L_1\), choose a linear form \(\ell\) that vanishes on \(L_1\) but is nonzero on every translate of \(L_2\) by the stabilizer. This excludes finitely many proper subspaces of the annihilator of \(L_1\). The invariant polynomial
+\[
+D=\prod_{\sigma\in G_P}\sigma^*\ell
+\]
+vanishes on \(L_1\) and restricts to a nonzero homogeneous polynomial of degree \(h\) on \(L_2\). Descend it to a function germ downstairs as in \S{}5.1. That germ vanishes on the first image, hence on the common order-\(h\) jet. Its pullback to \(L_2\) belongs to \(\mathfrak m_{L_2,0}^{h+1}\), since \(\pi^*(\mathfrak m_{X,\pi(P)}^{h+1})\subseteq\mathfrak m_{A,P}^{h+1}\) and we can then restrict to \(L_2\). The order estimate itself requires no ambient unramifiedness. This contradicts homogeneity.
+\end{proof}
+
+For sufficiency, take an irreducible component \(W\) of \(\pi^{-1}Y\) dominating \(Y\). If \(J_d(F,Y)\) holds, the witnesses lift to a dense set of torsion points on \(W\). Thus \(W\) is a torsion coset. Choose a witness over which \(W\to Y\) is \'etale, with lift \(P_0\). All its image germs upstairs are linear in centered additive coordinates. They map immersively downstairs since
+\[
+\pi u^n|_W=F^n\pi|_W
+\]
+and the right side has full rank at \(P_0\). The image jets are exactly the jets followed in \(J_d\). Two different times give the same lifted endpoint \(P\) and the same downstairs jet, by finiteness of both orbits. Lemma 5.1 applies since \(|G_P|\le d_0\le d\). The image germs coincide and so do the irreducible images of \(Y\). In fact the maximum stabilizer order suffices in this argument.
+
+\subsection{Periodic lifts}
+
+For necessity let \(Z\) be a periodic image of \(Y\). The lift of a return sends each component above \(Z\) dominating \(Z\) onto another such component, by finiteness and dimension. Choose one such component \(W\) periodic under \(u\), with \(u^mW=W\). We explain why it has dense periodic points, without assuming torsion density on \(Z\).
+
+Write \(b=\dim W\), and let \(B\) be the identity component of the translation stabilizer \(S\) of \(W\). This is an algebraic group since the condition \(t+W\subseteq W\) is closed in \(t\) and implies equality. We have \(u^m B=B\), by invariance of \(W\) and finiteness of \(u\). Put \(c=\dim B\le b\). For each positive \(l\), the restrictions of \(u^{ml}\) to \(W\) and \(B\) have degrees \(q^{mlb}\) and \(q^{mlc}\), by taking the top powers of the restricted polarization. For general \(w\in W\), the fiber on \(W\) through \(w\) consists of \(q^{mlb}\) distinct points \(w+t\) with \(t\in\ker u^{ml}\). Every such \(t\) stabilizes \(W\). Indeed, for this fixed \(l\) we can avoid the finitely many proper intersections \(W\cap(W-t)\) with \(t\) in that kernel. Each component of \(S\) contains at most \(q^{mlc}\) elements of the kernel since differences lie in \(B\). Thus
+\[
+q^{mlb}\le [S:B]\,q^{mlc}
+\]
+for every \(l\). Hence \(c=b\) and \(W\) is a coset of \(B\). Its return acts as an affine isogeny in coset coordinates. Write \(W=x_0+B\). Then \(u^m(x_0)-x_0\in B\), and \(1-u^m\) on \(B\) is an isogeny since \(1-U^m\) is invertible on its tangent space. Choose \(t\in B\) with \((1-u^m)t=u^m(x_0)-x_0\). Thus \(x_0+t\) is fixed by the return. Taking this point as origin, the torsion of order prime to the degree of the return is periodic and dense by the lattice description. This includes point components.
+
+Restrict these periodic points to the dense open where \(W\to Z\) is \'etale over smooth points. At a return fixing such a point the differential on \(Z\) is invertible by equivariance and the isomorphism on tangent spaces at the lift. These are the dense returns needed in \S{}3. This finishes Theorem C. \qed
+
+\section{Arbitrary contact in a fixed projective space}
+
+Return to \(E,p,a,b,f,g\) from \S{}2 and set \(o=p(0)\). The first map fixes \(o\). In the local coordinate \(z\) for which \(z(p(t))=t^6\) near \(0\in E\) it is exactly
+\[
+z\longmapsto \lambda z,\qquad \lambda=a^6. \tag{8}
+\]
+The other preimages of \(o\) come from \(E[a]\setminus\{0\}\). Its six elements form one free \(\mu_6\)-orbit. Thus the fiber divisor is \(f^*(o)=(o)+6(o')\) for \emph{one} point \(o'\ne o\), since \(p\) is unramified at these six elements and totally ramified at zero.
+
+Fix \(r\ge1\) and choose an integer \(m>r\). We replace the first projective line at \(o\) by a curve \(C_m\) with completed local ring
+\[
+\mathbb C[[z^m,z^{m+1}]]\subset\mathbb C[[z]]. \tag{9}
+\]
+It is important that the embedding dimension stays two. The classes of \(z^m,z^{m+1}\) are independent modulo the square of the maximal ideal and generate it.
+
+Here are algebraic details of the construction. Put \(c=m(m-1)\). Every integer at least \(c\) belongs to the semigroup generated by \(m,m+1\), since \(km+i=(k-i)m+i(m+1)\) for \(k\ge m-1\) and \(0\le i<m\). Thus (9) is given by a finite condition modulo \(z^c\). Identify the truncated algebra \(B_c=\mathbb C[z]/(z^c)\) with the local algebra at \(o\) modulo the \(c\)th power of its maximal ideal, and write \(R_c\) for its subalgebra generated by \(z^m,z^{m+1}\) and the constants. Only this truncation of the analytic parameter enters the algebraic construction.
+
+Choose an affine coordinate \(w\) vanishing at \(o\). In \(\mathbb C[w]\) take the inverse image \(R\) of \(R_c\) under truncation. It contains \(w^c\mathbb C[w]\). The polynomial ring is finite over \(R\) and \(R\) is of finite type, since both are finite modules over \(\mathbb C[w^c]\). Away from \(w=0\) the two rings agree after localization, and over the origin there is just one point. Glue \(\operatorname{Spec} R\) to the remaining chart of the line along this punctured affine line. The resulting curve is separated, since \(R\) and \(\mathbb C[1/w]\) generate the Laurent polynomial ring on the overlap. The function \(w^c\) gives a finite map to \(\mathbb P^1\) by the two charts, proving projectivity. Write \(\nu:\mathbb P^1\to C_m\) for this finite bijective normalization and \(O=\nu(o)\). Its local ring at \(O\) consists of the functions regular at \(o\) with truncation in \(R_c\). Indeed denominators nonzero at \(o\) can be multiplied by a polynomial inverse modulo \(w^c\). Completion gives (9), since \(w^c\) generates a primary ideal there and the ring contains \(w^c\mathbb C[w]\) before localization.
+
+Equation (8) preserves \(R_c\). Consequently \(f\) descends to a morphism \(f_m:C_m\to C_m\) fixing \(O\). More explicitly \(\nu f\nu^{-1}\) is continuous because \(\nu\) is a finite bijection, and the pullback on functions respects the defining local ring at \(O\). At every other point, including the preimage \(\nu(o')\) of the cusp, the source is smooth and the formula uses the ordinary normalization map on the target. This proves regularity everywhere.
+
+\subsection{A polarization on the singular curve}
+
+We check linear equivalence, since the degree alone does not determine a line bundle on \(C_m\). Let \(K_m\) be the kernel of pullback on Picard groups under \(\nu\). Then
+\[
+K_m\simeq B_c^\times/R_c^\times
+\simeq \bigoplus_{\substack{1\le i<c\\ i\notin\langle m,m+1\rangle}}
+\mathbb C z^i . \tag{10}
+\]
+To see the first assertion, a line bundle trivialized on the normalization is specified inside that trivialization by a generator at the cusp, a unit at \(o\) modulo units of the cusp ring. Conversely a unit at \(o\) defines the line bundle by gluing a generator near \(O\) to the trivial bundle on its complement. Shrink the neighborhood so the chosen unit and its inverse are regular on its punctured part. Two trivializations upstairs differ by a nonzero constant, already a unit downstairs. Truncation gives the stated quotient, since every truncated unit lifts and units congruent to \(1\) modulo \(w^c\) are units downstairs. Dividing out constants and applying the finite logarithm on principal units gives the second assertion.
+
+The action of \(f_m^*\) on (10) is substitution \(z\mapsto\lambda z\). This follows by pulling back the chosen normalization trivialization and its local generator at the fixed cusp. No gluing data occur over \(\nu(o')\), where the normalization is an isomorphism. The operator \(f_m^*-7\) is therefore invertible on \(K_m\), since on a gap of index \(i\) it acts by \(\lambda^i-7\) and \(|\lambda^i|=343^i\).
+
+Start with the line bundle \(L_0\) of any smooth point of \(C_m\). The class of \(f_m^*L_0\otimes L_0^{-7}\) belongs to \(K_m\), by degree on the normalization. Solve for \(M\in K_m\) with \((f_m^*-7)M\) equal to the negative of that class in additive notation. Then \(L=L_0\otimes M\) satisfies \(f_m^*L\simeq L^{\otimes 7}\). It is ample since \(\nu\) is finite surjective and \(\nu^*L\simeq\mathcal O_{\mathbb P^1}(1)\).
+
+On the surface \(S_m=C_m\times\mathbb P^1\), the map \(V=f_m\times g\) is now polarized by \(L\boxtimes\mathcal O(1)\) with weight seven. The curve
+\[
+Y=\{(\nu(x),x):x\in\mathbb P^1\}
+\]
+is a smooth projective line since it is a graph. Its forward images under \(V\) are distinct by (2) and bijectivity of \(\nu\times\mathrm{id}\).
+
+\subsection{Extension and the jets of the curve}
+
+Embed \(S_m\) by a sufficiently high power of the polarization into \(\mathbb P^M\), \(M>5\). A general linear projection to \(\mathbb P^5\) is a closed immersion on \(S_m\). Indeed the closure of the union of secant lines through distinct points has dimension at most \(2+2+1=5\). The union of embedded projective tangent spaces over the smooth surface has dimension at most four. Along \(\{O\}\times\mathbb P^1\) the Zariski cotangent bundle has constant rank three by (9), so the embedded projective tangent three-planes form an algebraic family of dimension at most \(1+3=4\). A general center of codimension six misses all three closures. Projection consequently separates points and injects on every Zariski tangent space. It is finite by properness and finite fibers. For completeness, at any closed image point there is only one source point, with the same residue field. Surjectivity on cotangent spaces and Nakayama's lemma show that the target maximal ideal generates the source maximal ideal. The finite local algebra is then generated as a module by \(1\), again by Nakayama, proving the assertion.
+
+In this embedding \(\mathcal O_{S_m}(1)\) is still the chosen power of the polarization. We give the extension argument, in the spirit of Bhatnagar and Szpiro \cite{BS}, for this possibly incomplete linear system. Write \(\mathcal I\) for the ideal sheaf of \(S_m\) in \(\mathbb P^5\). Choose \(N\ge 1\) so large that for \(D=7^N>1\),
+\[
+H^1(\mathbb P^5,\mathcal I(D))=0,\qquad
+\mathcal I(D)\ \text{is generated by its global sections}.
+\]
+Both hold by Serre vanishing and global generation after ample twisting. The six coordinate sections pulled back under \(V^N\) are sections of \(\mathcal O_{S_m}(D)\) with no common zero. Lift them to degree-\(D\) forms by the vanishing. In the affine space of all lifts, simultaneous vanishing at any fixed point off \(S_m\) imposes six independent affine linear conditions by global generation. The incidence with this five-dimensional open set has dimension at most the parameter dimension minus one. Thus some tuple has no common zero anywhere and gives an endomorphism \(\Phi:\mathbb P^5\to\mathbb P^5\) extending \(V^N\). The curve \(Y\) still wanders.
+
+Finally take the points \((\nu(p(P)),p(P))\) from \S{}2, with \(0\ne P\in E[a^k]\). At time \(l\) under \(\Phi\) the germ is given by (3) at \(n=Nl\) with \(\nu\) applied in the first coordinate. The second coordinate ensures immersion at every step, also after the embedding of \(S_m\). When \(Nl\ge k\), the first coordinate is centered at \(O\). In the source parameter \(t\) of (3) the generators \(z^m,z^{m+1}\) of the completed cusp ideal have orders \(6m\) and \(6(m+1)\) by (8)--(9). Since \(6m>m>r\), the map on the truncated source factors through the vertical fiber \(\{O\}\times\mathbb P^1\). Its embedded \(r\)-jet is exactly the jet of that fiber at a periodic point, by invertibility of the second parameter. Equality of these subschemes persists in \(\mathbb P^5\) (and the same projection and extension argument applies in \(\mathbb P^N\) for every \(N\ge 5\)). This proves \(J_r(\Phi,Y)\) and Theorem D. \qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{GNY2}
+
+\bibitem[BS]{BS} A. Bhatnagar and L. Szpiro, Very ample polarized self maps extend to projective space, \emph{J. Algebra} 351 (2012), 251--253.
+
+\bibitem[GH]{GH} Z. Gao and P. Habegger, The relative Manin--Mumford conjecture, \emph{Invent. Math.} 246 (2026), 623--647.
+
+\bibitem[GNY]{GNY} D. Ghioca, K. D. Nguyen and H. Ye, The dynamical Manin--Mumford conjecture and the dynamical Bogomolov conjecture for endomorphisms of \((\mathbb P^1)^n\), \emph{Compos. Math.} 154 (2018), 1441--1472.
+
+\bibitem[GNY2]{GNY2} D. Ghioca, K. D. Nguyen and H. Ye, The dynamical Manin--Mumford conjecture and the dynamical Bogomolov conjecture for split rational maps, \emph{J. Eur. Math. Soc.} 21 (2019), 1571--1594.
+
+\bibitem[GT]{GT} D. Ghioca and T. J. Tucker, A reformulation of the dynamical Manin--Mumford conjecture, \emph{Bull. Aust. Math. Soc.} 103 (2021), 154--161.
+
+\bibitem[GTZ]{GTZ} D. Ghioca, T. J. Tucker and S. Zhang, Towards a dynamical Manin--Mumford conjecture, \emph{Int. Math. Res. Not.} 2011 (2011), 5109--5122.
+
+\bibitem[M]{M} J. Milnor, On Latt\`es maps, in \emph{Dynamics on the Riemann Sphere}, European Mathematical Society, 2006, 9--43.
+
+\bibitem[R]{R} M. Raynaud, Sous-vari\'et\'es d'une vari\'et\'e ab\'elienne et points de torsion, in \emph{Arithmetic and Geometry}, Vol. I, Progr. Math. 35, Birkh\"auser, Boston, MA, 1983, 327--352.
+
+\end{thebibliography}
+
+\end{document}
