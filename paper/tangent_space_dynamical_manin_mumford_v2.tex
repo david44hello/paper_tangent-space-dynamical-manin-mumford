@@ -24,13 +24,15 @@
 \subjclass[2020]{Primary 37P55, 37P35; Secondary 37F10, 14K12}
 \keywords{dynamical Manin--Mumford conjecture, preperiodic subvarieties, polarized endomorphisms, embedded jets, Latt\`es maps, products of projective lines, abelian varieties}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25323420}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/HZRHT.XHBFQ}{mathpreprints.org/HZRHT.XHBFQ}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -39,9 +41,17 @@ We disprove the dynamical Manin--Mumford conjecture of Ghioca, Tucker and Zhang 
 
 We give a sharp replacement. For every polarized endomorphism of \((\mathbb P^1_{\mathbb C})^n\), an irreducible subvariety is preperiodic if and only if its unparametrized embedded jets of order six have well-defined finite forward orbits at a Zariski dense set of smooth points. The diagonal example defeats every order below six. For polarized endomorphisms of smooth complex projective varieties admitting a finite equivariant cover by an abelian variety, the degree of the cover suffices.
 
-For every \(r\geq 1\) we construct an endomorphism of \(\mathbb P^5\) of degree greater than one and a smooth wandering rational curve with preperiodic embedded \(r\)-jets at a Zariski dense set of points. Thus no order depending only on the ambient dimension can characterize preperiodicity, even for curves in projective space. Key steps of the proofs are verified in Lean.\footnotemark
+For every \(r\geq 1\) we construct an endomorphism of \(\mathbb P^5\) of degree greater than one and a smooth wandering rational curve with preperiodic embedded \(r\)-jets at a Zariski dense set of points. Thus no order depending only on the ambient dimension can characterize preperiodicity, even for curves in projective space.\footnotemark[2]
 \end{abstract}
-\footnotetext{We verify in Lean 4, checked with lake comparator using nanoda 0.4.32, the wandering of the diagonal in Theorem A on $E/\mu_6$, the arithmetic of $a$ and $b$, the agreement through order five and the separation at order six of the local graphs in (3) at repeated lifts once $n\ge k$, the persistent coordinate minor (5) and the rigidity of the graphs (7) behind Theorem B, Lemma 5.1 for the quotient by a finite linear group, and the arithmetic steps of Section 6. The identification of $E/\mu_6$ with $\mathbb P^1$, the cited results used in Section 4, and Theorems A--D as stated are not formalized. Lean source: \url{https://github.com/david44hello/paper_tangent-space-dynamical-manin-mumford/tree/v1/lean}}
+{\renewcommand{\footnotesize}{\fontsize{6.0}{6.8}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_tangent-space-dynamical-manin-mumford/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 21:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25323420}{doi:10.5281/zenodo.25323420} (latest \href{https://doi.org/10.5281/zenodo.25323419}{25323419}) $\cdot$ \href{https://github.com/david44hello/paper_tangent-space-dynamical-manin-mumford/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.04527}{Hexagon 2612.04527}
+\item \textbf{2026-12-23, 15:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25569189}{doi:10.5281/zenodo.25569189} $\cdot$ \href{https://github.com/david44hello/paper_tangent-space-dynamical-manin-mumford/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_tangent-space-dynamical-manin-mumford/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 31 of 32 checked statements are proved unconditionally (local jet-order and rotation steps in~Section~1, cyclotomic arithmetic, norm, coprimality, wandering diagonal, slope-disjointness, torsion-kernel, and order-5 versus order-6 jet calculations for~Theorem~A in~Section~2, coordinate-product elimination in~Section~3.1, persistent-minor steps in~Section~4, stabilizer, homogeneous-jet, and order-six graph rigidity for~Theorem~B in~Section~4.2, quotient-jet, separation, invariant, and dimension steps in~Section~5, and semigroup-conductor, algebra-invariance, gap-invertibility, and cusp-pullback steps for~Theorem~D in~Section~6), and 1 (the jet-rigidity implication of~Lemma~5.1) is proved from the unformalized order-h+1 vanishing estimate established in the proof of~Lemma~5.1 in~Section~5.2 (using descent of invariant germs from~Section~5.1) of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Full~Theorems~A--D, elliptic-curve quotients, polarized endomorphisms, embedded jets on algebraic varieties, Latt\`es maps, abelian varieties, Raynaud's Manin--Mumford theorem, and the singular-curve extension in~Section~6 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \newpage
 \setcounter{tocdepth}{1}
@@ -322,7 +332,7 @@ Both hold by Serre vanishing and global generation after ample twisting. The six
 Finally take the points \((\nu(p(P)),p(P))\) from \S{}2, with \(0\ne P\in E[a^k]\). At time \(l\) under \(\Phi\) the germ is given by (3) at \(n=Nl\) with \(\nu\) applied in the first coordinate. The second coordinate ensures immersion at every step, also after the embedding of \(S_m\). When \(Nl\ge k\), the first coordinate is centered at \(O\). In the source parameter \(t\) of (3) the generators \(z^m,z^{m+1}\) of the completed cusp ideal have orders \(6m\) and \(6(m+1)\) by (8)--(9). Since \(6m>m>r\), the map on the truncated source factors through the vertical fiber \(\{O\}\times\mathbb P^1\). Its embedded \(r\)-jet is exactly the jet of that fiber at a periodic point, by invertibility of the second parameter. Equality of these subschemes persists in \(\mathbb P^5\) (and the same projection and extension argument applies in \(\mathbb P^N\) for every \(N\ge 5\)). This proves \(J_r(\Phi,Y)\) and Theorem D. \qed
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{GNY2}
 
